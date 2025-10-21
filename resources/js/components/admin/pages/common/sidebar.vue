@@ -1,0 +1,132 @@
+<template>
+    <div>
+        <v-app-bar app flat dense dark class="bg_gradient">
+            <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
+
+            <v-spacer></v-spacer>
+            <v-btn icon @click="toggle()">
+                <v-icon v-if="fullscreen">mdi-fullscreen</v-icon>
+                <v-icon v-else>mdi-fullscreen-exit</v-icon>
+            </v-btn>
+
+            <span v-if="auth" class="m-1">{{ auth.name }}</span>
+            
+        </v-app-bar>
+
+        <!-- sidebar -->
+
+        <!-- href="/" hit the web.php -->
+         <!-- :to="{name: 'Dashboard'}" hit the routes.js  -->
+
+        <v-navigation-drawer app dark v-model="drawer" class="bg_gradient">
+            <v-list-item class="px-2" link href="/">
+                <v-list-item-icon>
+                    <img src="/all-assets/common/logo/cpb/cplogo.png" alt="" height="40px" contain>
+                </v-list-item-icon>
+                <v-list-item-title>My Project</v-list-item-title>
+            </v-list-item>
+            <v-divider></v-divider>
+
+            <v-list dense nav>
+
+                <v-list-item  link router :to="{name: 'Dashboard'}" exact>
+                    <v-list-item-icon>
+                        <v-icon>mdi-view-dashboard-outline </v-icon>
+                    </v-list-item-icon>
+
+                    <v-list-item-content>
+                        <v-list-item-title>Dashboard</v-list-item-title>
+                    </v-list-item-content>
+                </v-list-item>
+
+                <v-list-item link router :to="{name: 'UserIndex'}">
+                    <v-list-item-icon>
+                        <v-icon>mdi-account</v-icon>
+                    </v-list-item-icon>
+
+                    <v-list-item-content>
+                        <v-list-item-title>Manage User</v-list-item-title>
+                    </v-list-item-content>
+                </v-list-item>
+
+                <v-list-item link router :to="{name: 'EmployeeIndex'}">
+                    <v-list-item-icon>
+                        <v-icon>mdi-account</v-icon>
+                    </v-list-item-icon>
+
+                    <v-list-item-content>
+                        <v-list-item-title>Manage Employee</v-list-item-title>
+                    </v-list-item-content>
+                </v-list-item>
+
+                <v-list-item link router href="/do-logout">
+                    <v-list-item-icon>
+                        <v-icon>mdi-logout</v-icon>
+                    </v-list-item-icon>
+
+                    <v-list-item-content>
+                        <v-list-item-title>Logout</v-list-item-title>
+                    </v-list-item-content>
+                </v-list-item>
+
+            </v-list>
+        </v-navigation-drawer>
+
+    </div>
+</template>
+
+
+<script>
+    export default {
+        data() {
+            return {
+                fullscreen: true,
+                drawer: true,
+            };
+        },
+        methods: {
+            toggle() {
+                this.fullscreen = !this.fullscreen
+                if(this.fullscreen == false){
+                    this.expand();
+                }else{
+                    this.exitExpand();
+                }
+            },
+            expand() {
+                var elem = document.documentElement;
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen();
+                } else if (elem.msRequestFullscreen) {
+                    elem.msRequestFullscreen();
+                } else if (elem.mozRequestFullScreen) {
+                    elem.mozRequestFullScreen();
+                } else if (elem.webkitRequestFullscreen) {
+                    elem.webkitRequestFullscreen();
+                }
+            },
+            exitExpand() {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            },
+        },
+
+    };
+</script>
+
+
+<style scoped>
+    /*.bg_gradient {
+       background: linear-gradient(180deg, #a8bfbb, #0cb7bb);
+    }*/
+
+    a:hover {
+        text-decoration: none;
+    }
+
+</style>

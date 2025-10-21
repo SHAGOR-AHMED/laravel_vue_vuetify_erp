@@ -1,0 +1,44 @@
+<template>
+    <v-app>
+      <side-bar></side-bar>
+        <v-main>
+            <div class="pa-3">
+                <router-view></router-view>
+                <vue-progress-bar></vue-progress-bar>
+            </div>
+        </v-main>
+        <page-footer></page-footer>
+    </v-app>
+</template>
+
+<script>
+import sideBar from './pages/common/sidebar.vue'
+import pageFooter from './pages/common/footer.vue'
+
+export default {
+
+    props: ['authuser'],
+    
+    components:{
+        'side-bar' : sideBar,
+        'page-footer' : pageFooter,
+    },
+    
+    mounted() {
+        
+    },
+
+    created(){
+
+        // Set Auth and Role data in Store
+        this.$store.commit('setAuth', JSON.parse(this.authuser) )
+
+        this.$Progress.start();
+
+        //checkUserRole
+        console.log('Auth User: ', JSON.parse(this.authuser))
+
+        this.$Progress.finish();   
+    }
+}
+</script>
